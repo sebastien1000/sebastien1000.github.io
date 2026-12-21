@@ -40,10 +40,13 @@
     { nom: "DataCamp", quoi: "Introduction to Git", logo: "datacamp" },
   ];
   const logoBadge = (b) => (b.logo ? `<img src="https://cdn.simpleicons.org/${b.logo}" alt="" width="22" height="22">` : `<b>${b.txt}</b>`);
-  const DEPART = ["Montre-moi tes projets", "Quelle stack tu utilises ?", "Tu es disponible quand ?", "Envoie-moi ton CV"];
+  const DEPART = ["Tes prestations freelance ?", "Ton alternance ?", "Montre-moi tes projets", "Envoie-moi ton CV"];
 
   // ---------- Ce que le personnage répond, et ce qu'il affiche à l'écran ----------
   const intentions = [
+    { cles: ["freelance", "mission", "prestation", "tarif", "tjm", "devis", "budget", "automatisation"], rep: () => ({
+      dire: "Je propose des missions de développement web, d'automatisation et de tableaux de bord. Mon tarif indicatif est de 280 euros hors taxes par jour, selon le projet.", ecran: "freelance",
+      suite: ["Montre-moi tes projets", "Comment te contacter ?"] }) },
     { cles: ["planning", "salon", "rendez-vous", "rdv"], rep: () => unProjet("planning") },
     { cles: ["graphql", "tableau de bord", "dashboard", "jwt"], rep: () => unProjet("graphql") },
     { cles: ["cyberguard", "scan", "radar", "ollama"], rep: () => unProjet("cyberguard") },
@@ -70,7 +73,7 @@
       dire: "J'aime comprendre comment les choses marchent et régler des problèmes concrets. Le code, c'est exactement ça.", ecran: "accueil",
       suite: ["Montre-moi tes projets", "Comment te contacter ?"] }) },
     { cles: ["présente", "presente", "présentation", "presentation", "qui es", "qui est", "toi", "30 secondes"], rep: () => ({
-      dire: "Je suis Sébastien. Après 6 ans de logistique chez Leroy Merlin, je me suis reconverti dans le code, à Start01, l'ex-Zone01 Rouen. Je code en Go et en JavaScript, j'apprends Rust, j'utilise l'IA et j'apprends vite les nouvelles technos. Je cherche une alternance de développeur full stack.",
+      dire: "Je suis Sébastien. Après 6 ans de logistique chez Leroy Merlin, je me suis reconverti dans le code, à Start01, l'ex-Zone01 Rouen. Je code en Go et en JavaScript, j'apprends Rust, j'utilise l'IA et j'apprends vite les nouvelles technos. Je cherche une alternance de développeur full stack et je propose aussi mes services en freelance.",
       ecran: "moi", suite: ["Quelles sont tes qualités ?", "Tu fais quoi en dehors du code ?"] }) },
     { cles: ["qualité", "qualite", "défaut", "defaut", "point fort", "points forts", "point faible", "force", "faiblesse"], rep: () => ({
       dire: "Je suis curieux : j'aime comprendre comment ça marche. Je suis sérieux et fiable. Et je ne lâche pas devant un problème. Mon défaut : mon français écrit n'est pas parfait. Alors je relis, et j'utilise des outils pour corriger.",
@@ -113,7 +116,7 @@
     { cles: ["merci", "au revoir", "bye", "parfait", "super", "top"], rep: () => ({
       dire: "Merci à vous ! Je serais ravi d'avoir de vos nouvelles : écrivez-moi quand vous voulez, je réponds vite.", ecran: "contact" }) },
     { cles: ["bonjour", "salut", "hello", "coucou", "bonsoir", "hey"], rep: () => ({
-      dire: "Bonjour ! Je suis Sébastien, développeur full stack en recherche d'alternance. Que voulez-vous voir ?", ecran: "accueil", suite: DEPART }) },
+      dire: "Bonjour ! Je suis Sébastien, développeur full stack junior. Je recherche une alternance et je propose aussi des prestations freelance. Que voulez-vous voir ?", ecran: "accueil", suite: DEPART }) },
   ];
   function unProjet(cle) {
     const p = PROJETS.find((x) => x.cle === cle);
@@ -293,13 +296,22 @@
     switch (type) {
       case "accueil":
         url.textContent = "sebastien.dev";
-        await ajouter('<p class="e-titre">Sébastien Beck</p><p class="e-sous">Développeur full stack · en recherche d\'alternance</p>', "", 300);
+        await ajouter('<p class="e-titre">Sébastien Beck</p><p class="e-sous">Développeur Full Stack junior · alternance et freelance</p>', "", 300);
         await ajouter('<p class="e-dispo"><i></i>Disponible dès maintenant</p>');
         break;
+      case "freelance": {
+        url.textContent = "sebastien.dev/freelance";
+        await ajouter('<p class="e-titre">Prestations freelance</p>');
+        await ajouter('<p class="e-sous">Applications web · automatisation · tableaux de bord</p>');
+        await ajouter('<p class="e-info"><span>Tarif indicatif</span><b>280 € HT / jour</b></p>');
+        await ajouter('<p class="e-info"><span>Localisation</span><b>Rouen · à distance</b></p>');
+        const actions = await ajouter(`<div class="e-actions"><a href="#freelance">Voir toutes mes prestations →</a><a href="mailto:${MAIL}?subject=${encodeURIComponent("Projet freelance - développement web")}">Discuter de votre projet</a></div>`);
+        actions.querySelector('a[href="#freelance"]').addEventListener("click", () => fermer());
+        break; }
       case "menu":
         url.textContent = "sebastien.dev/aide";
         await ajouter('<p class="e-sous">Vous pouvez me demander :</p>');
-        for (const q of ["Présente-toi", "Mes projets", "Ma stack", "Mes qualités", "Mes badges", "Le travail en équipe", "Git", "Le télétravail", "L'anglais", "Mes loisirs", "La cybersécurité", "Mes disponibilités", "Mon parcours", "Mon CV", "Mon GitHub", "Me contacter"]) await ajouter(`<p class="e-ligne">→ ${q}</p>`, "", 110, q);
+        for (const q of ["Présente-toi", "Mes projets", "Ma stack", "Mes qualités", "Mes badges", "Le travail en équipe", "Git", "Le télétravail", "L'anglais", "Mes loisirs", "La cybersécurité", "Mes disponibilités", "Mes prestations freelance", "Mon parcours", "Mon CV", "Mon GitHub", "Me contacter"]) await ajouter(`<p class="e-ligne">→ ${q}</p>`, "", 110, q);
         break;
       case "projets":
         url.textContent = "sebastien.dev/projets";
@@ -375,7 +387,7 @@
         break;
       case "moi":
         url.textContent = "sebastien.dev/moi";
-        await ajouter('<p class="e-titre">Sébastien Beck</p><p class="e-sous">Développeur full stack · en recherche d\'alternance</p>', "", 300);
+        await ajouter('<p class="e-titre">Sébastien Beck</p><p class="e-sous">Développeur Full Stack junior · alternance et freelance</p>', "", 300);
         for (const [k, v, q] of [["Avant", "6 ans de logistique · Leroy Merlin", "Ton parcours"], ["Aujourd'hui", "1re année · Start01 (ex-Zone01 Rouen)", "Ton parcours"], ["Je code en", "Go · JavaScript · j'apprends Rust", "Quelle stack tu utilises ?"], ["Avec", "l'IA comme outil de travail"], ["En plus", "cybersécurité Blue Team", "Et la cybersécurité ?"]]) await ajouter(`<p class="e-info"><span>${k}</span><b>${v}</b></p>`, "", 320, q);
         break;
       case "qualites":
@@ -482,7 +494,7 @@
         url.textContent = "sebastien.dev/contact";
         await ajouter(`<p class="e-tel"><span class="sonne">✉</span>E-mail</p>`, "", 300);
         await ajouter(`<p class="e-mail">${MAIL}</p>`, "", 200);
-        await ajouter(`<div class="e-actions"><a href="mailto:${MAIL}?subject=${encodeURIComponent("Alternance développeur full stack")}">M'écrire un e-mail</a><a href="${LINKEDIN}" target="_blank" rel="noreferrer">Me contacter sur LinkedIn ↗</a><a href="tel:+33664062775">M'appeler · ${TEL}</a></div>`);
+        await ajouter(`<div class="e-actions"><a href="mailto:${MAIL}?subject=${encodeURIComponent("Demande de collaboration - développement full stack")}">M'écrire un e-mail</a><a href="${LINKEDIN}" target="_blank" rel="noreferrer">Me contacter sur LinkedIn ↗</a><a href="tel:+33664062775">M'appeler · ${TEL}</a></div>`);
         break;
     }
     ecran.classList.remove("change");
@@ -607,7 +619,7 @@
     flottant.hidden = true;
     if (!demarre) {
       demarre = true;
-      setTimeout(() => jouer({ dire: "Bonjour et bienvenue sur mon portfolio interactif ! Je suis Sébastien. Posez-moi vos questions : je vais essayer d'y répondre, ou de vous montrer sur mon écran.", ecran: "accueil", suite: DEPART }), 400);
+      setTimeout(() => jouer({ dire: "Bonjour et bienvenue sur mon portfolio interactif ! Je suis Sébastien. Vous cherchez un développeur pour une mission freelance ou une alternance ? Découvrez mes projets ou posez-moi vos questions.", ecran: "accueil", suite: DEPART }), 400);
     }
   }
   function fermer() {
